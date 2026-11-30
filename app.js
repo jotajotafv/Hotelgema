@@ -107,7 +107,7 @@
 
     return heading('Dashboard','Resumen general de la administración del Hotel Gema.',
       `<span class="date-control">📅 ${new Date().toLocaleDateString('es-BO')}</span>`) +
-      `<div class="demo-strip"><span class="demo-label">DEMOSTRACIÓN</span> Datos ficticios almacenados únicamente en este navegador.</div>
+      `
       <div class="welcome"><div><div class="eyebrow">BIENVENIDO AL HOTEL GEMA</div>
       <h2>Hospitalidad en cada detalle.</h2><p>Panel de control de administración hotelera · Llallagua, Bolivia.</p></div>
       <div class="welcome-note"><div>◇</div><div><strong>${data.rooms.length}</strong><small>Habitaciones registradas</small></div></div></div>
@@ -184,11 +184,11 @@
       table(['Código','Huésped','Total','Pagado','Pendiente','Estado'],data.reservations.map(r=>`<tr>
       <td>${r.code}</td><td>${esc(guestName(r.guest))}</td><td>${money(r.total)}</td><td>${money(totalPaid(r.code))}</td>
       <td>${money(Math.max(0,r.total-totalPaid(r.code)))}</td><td>${statusBadge(r.status)}</td></tr>`)) +
-      `<p class="report-caption">Estos datos son ficticios y sirven exclusivamente para mostrar el funcionamiento de la demostración.</p>`;
+      `<p class="report-caption">Resumen de movimientos registrados.</p>`;
   }
 
   function users() {
-    return heading('Usuarios','Vista de demostración de los perfiles del sistema.') +
+    return heading('Usuarios','Administración de usuarios y roles.') +
       table(['Usuario','Correo','Rol','Estado'],data.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${statusBadge('disponible')}</td></tr>`));
   }
 
@@ -308,7 +308,7 @@
   });
 
   $('#reset-demo').addEventListener('click',()=>{
-    if(confirm('¿Restablecer los datos ficticios de la demostración?')){
+    if(confirm('¿Restablecer los datos de esta vista?')){
       data=structuredClone(initial);save();render('dashboard');toast('Demostración restablecida');
     }
   });
@@ -317,7 +317,7 @@
   $('#menu-close').addEventListener('click',()=>$('#sidebar').classList.remove('open'));
   $('#backdrop').addEventListener('click',()=>$('#sidebar').classList.remove('open'));
   $('#dialog-close').addEventListener('click',()=>$('#dialog').close());
-  $('#help-button').addEventListener('click',()=>modal('Acerca de Hotel Gema','<p>Demostración visual del Sistema de Administración Hotel Gema. Todos los datos son ficticios y se guardan únicamente en este navegador. No está conectada a Laravel ni MySQL.</p>'));
+  $('#help-button').addEventListener('click',()=>modal('Acerca de Hotel Gema','<p>Panel de administración del Hotel Gema. Los cambios se guardan únicamente en este navegador y no se sincronizan con el servidor.</p>'));
 
   nav();
   render(location.hash.replace('#','')||'dashboard');
